@@ -31,7 +31,7 @@ $routes->setAutoRoute(false);
 
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
-$routes->get('dbg', 'Auth::index');
+// Debug route removed for security (was exposing session data via dd())
 $routes->get('logout', 'Auth::logout');
 $routes->get('dashboard', 'User::index');
 $routes->match(['get', 'post'], '/', 'Auth::login');
@@ -43,7 +43,7 @@ $routes->group('keys', function ($routes) {
 	$routes->match(['get', 'post'], '/', 'Keys::index');
 	$routes->match(['get', 'post'], 'generate', 'Keys::generate');
 	$routes->get('(:num)', 'Keys::edit_key/$1');
-	$routes->get('reset', 'Keys::api_key_reset');
+	$routes->post('reset', 'Keys::api_key_reset');
 	$routes->post('edit', 'Keys::edit_key');
 	$routes->match(['get', 'post'], 'api', 'Keys::api_get_keys');
 });

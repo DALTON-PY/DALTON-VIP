@@ -9,9 +9,9 @@
  */
 function create_password($password, $enc = true)
 {
-    $optn = ['cost' => 8];
-    $patt = "XquxmymXDtWRA66D";
-    $hash = md5($patt . $password);
+    $optn = ['cost' => 10];
+    $patt = env('PASSWORD_SALT', 'CHANGE_ME_SET_PASSWORD_SALT_ENV');
+    $hash = hash('sha256', $patt . $password);
     $pass = password_hash($hash, PASSWORD_DEFAULT, $optn);
     return ($enc ? $pass : $hash);
 }

@@ -15,12 +15,7 @@ class Auth extends BaseController
         $this->userModel = new UserModel();
     }
 
-    public function index()
-    {
-        /* ---------------------------- Debugmode --------------------------- */
-        $a = $this->userModel->getUser(session('userid'));
-        dd($a, session());
-    }
+    // Debug endpoint removed for security — do not expose session/user data.
 
     public function login()
     {
@@ -140,7 +135,7 @@ class Auth extends BaseController
                 $validation->setError('referral', 'Wrong referral, please try again.');
             } else {
                 if ($rCheck->used_by) {
-                    $validation->setError('referral', "Wrong referral, code has been used &middot; $rCheck->used_by.");
+                    $validation->setError('referral', 'Wrong referral, code has already been used.');
                 } else {
                     $hashPassword = create_password($password);
                     $data_register = [

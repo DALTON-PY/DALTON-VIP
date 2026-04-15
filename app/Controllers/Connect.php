@@ -12,7 +12,7 @@ class Connect extends BaseController
     {
         $this->model = new KeysModel();
         $this->maintenance = false;
-        $this->staticRandw = "Vm8Lk7Uj2JmsjCPVPVjrLa7zgfx3uz9E";
+        $this->staticRandw = env('CONNECT_TOKEN_SECRET', 'CHANGE_ME_SET_CONNECT_TOKEN_SECRET_ENV');
     }
 
     public function index()
@@ -23,7 +23,7 @@ class Connect extends BaseController
             $nata = [
                 "web_info" => [
                     "_client" => BASE_NAME,
-                    "license" => "Qp5KSGTquetnUkjX6UVBAURH8hTkZuLM",
+                    "license" => env('APP_LICENSE_KEY', ''),
                     "version" => "1.0.0",
                 ],
                 "web__dev" => [
@@ -113,7 +113,7 @@ class Connect extends BaseController
                                 'status' => true,
                                 'data' => [
                                     // 'real' => $real,
-                                    'token' => md5($real),
+                                    'token' => hash('sha256', $real),
                                     'rng' => $time->getTimestamp()
                                 ],
                             ];

@@ -72,8 +72,8 @@ class Keys extends BaseController
     {
         sleep(1);
         $model = $this->model;
-        $keys = $this->request->getGet('userkey');
-        $reset = $this->request->getGet('reset');
+        $keys = $this->request->getPost('userkey');
+        $reset = $this->request->getPost('reset');
         $db_key = $model->getKeys($keys);
 
         $rules = [];
